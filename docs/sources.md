@@ -23,9 +23,17 @@ declared compounds) and GovMap all open in a browser.
   `db/seed/compounds_kfar_saba.csv` (copied by hand from the table on 2026-11-30).
 - Kfar Saba plan numbers in the list mostly look like `405-XXXXXXX` (the local committee's prefix), plus
   `כס/22/5/ג` and `תמל/2040`. The Mavat link carries Mavat's internal plan id.
-- **gov.il terms of use** (`https://www.gov.il/he/pages/gov_terms_of_use`): not read yet. According to a summary
-  Ido got, they forbid accessing the site's services other than through the interface it provides. Read them before
-  any automated collection from this list.
+- "מוכרז" means declared as a פינוי-בינוי compound under section 14 of the Government Authority for Urban Renewal Law, 2016.
+- **gov.il terms of use** (`https://www.gov.il/he/pages/gov_terms_of_use`, updated 17.11.2026; read from a copy Ido saved):
+  - Misuse clause: "אין לנסות לגשת אליהם [לשירותים] בכל דרך אחרת מלבד דרך הממשק וההוראות המסופקות באתר".
+    A script that pulls the list from the app's data calls is not "the interface provided", so **no automated collection
+    of this list without permission**.
+  - Copyright in government publications belongs to the State. Fair use, including reasonable quotation with the source,
+    is allowed. Copying, publishing or making protected material available to the public needs prior written consent.
+    (Plain facts, like a compound's name or unit count, are generally not protected by copyright, but whether our use is
+    fine is a legal question. Get permission or advice before launch.)
+  - **Decision:** the hand-copied Kfar Saba rows are fine for development. For the nationwide list, ask the Urban Renewal
+    Authority for the data as a file with permission to use it, or file a Freedom of Information request (חוק חופש המידע).
 
 **Tax Authority / Survey of Israel real-estate site (`www.nadlan.gov.il`)**
 - Answers our cloud server too (HTTP 200, served from Amazon S3). `robots.txt`: `Allow: /`, `Crawl-delay: 5`.
