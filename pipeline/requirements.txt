@@ -1,0 +1,12 @@
+# Python 3.12+. Install with: pip install -r pipeline/requirements.txt
+pymupdf>=2.2,<3
+pdfplumber>=0.11.10,<0.12
+python-docx>=1.2,<2
+pydantic>=2.13,<3
+anthropic>=2.14,<3
+requests>=2.34,<3
+python-dotenv>=1.2,<2
+pytest>=9.1,<10
+# OCR fallback also needs the Tesseract program with Hebrew data (not a pip package):
+#   macOS:  brew install tesseract tesseract-lang
+#   Ubuntu: sudo apt-get install tesseract-ocr tesseract-ocr-heb

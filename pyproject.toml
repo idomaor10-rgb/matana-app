@@ -1,0 +1,9 @@
+# Python tooling config for the pipeline in /pipeline (the Next.js app has its own package.json).
+[project]
+name = "pinui-tracker-pipeline"
+version = "0.1.0"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
