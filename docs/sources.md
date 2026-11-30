@@ -3,6 +3,24 @@
 Phase 0 findings. Last checked: **2026-11-30**, from a cloud server (US IP) with a descriptive
 User-Agent, at most one request every 2–3 seconds per host. Update this file whenever something is confirmed.
 
+> The product is now nationwide (see `CLAUDE.md`). National sources come first; the Kfar Saba findings
+> below are kept for the later municipal-protocols layer.
+
+## National sources (Phase 0b, mostly not verified yet)
+
+What a web search turned up. None of it has been checked against the real site yet.
+
+| Source | What we know so far | To check |
+|---|---|---|
+| Urban Renewal Authority (gov.il) | Declares compounds in batches (e.g. 10, 13, 17, 25 at a time), on two tracks: "tax track" (developer-led) and "authorities track". Since a 2021 amendment, the authority's director-general signs declarations. It publishes an annual urban-renewal report. | Is there a list or file of all declared compounds? gov.il blocks our cloud server, so check from Israel. |
+| Tax Authority real-estate database (`nadlan.gov.il`, gov.il service "real_estate_information") | The official source of sale prices. Unofficial tools say the site serves a JSON layer to browsers and answers **Israeli IPs only**. The State Comptroller says the transactions file is incomplete. | Terms of use, an official API or bulk download, and whether data.gov.il has the same data. |
+| GovMap (`govmap.gov.il`) | Unofficial tools use a GovMap real-estate API without keys. | Terms of use, an official API, and the address ↔ gush/helka lookup. |
+| XPLAN / iplan | XPLAN shows all plans submitted to planning institutions nationwide and is open to the public. | Whether the public GIS services (`ags.iplan.gov.il`) give plan status without a captcha. |
+| data.gov.il | No urban-renewal or transactions dataset found by search. | Search the site from Israel. |
+
+Third-party scraping services (for example on Apify) exist for these sites. **We do not use them**: they are
+unofficial, may break the sites' terms, and some are built to get around blocks.
+
 ## Summary
 
 | Source | Reachable by a script? | Listing / index | Format | robots.txt | Status |
