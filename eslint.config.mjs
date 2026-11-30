@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The investor app lives in /web with its own config.
+    "web/**",
   ]),
 ]);
 

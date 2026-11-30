@@ -118,7 +118,7 @@ the update frequency, the format, whether it works from Israel and from a cloud 
 ### Repo layout
 
 ```
-/web            Next.js app            (currently still at the repo root)
+/web            Next.js investor app (demo running on seed data; see web/README.md)
 /pipeline
   /common       polite fetching, shared helpers
   /sources      one module per data source (urban_renewal_authority.py, iplan.py, nadlan.py, kfar_saba_muni.py, ...)
@@ -130,6 +130,8 @@ the update frequency, the format, whether it works from Israel and from a cloud 
 /db             SQL migrations (Supabase)
 /tests          fixtures (real documents + expected output)
 ```
+
+The repo root also holds an older, separate Next.js app (a gift finder, "מתנה מושלמת", `app/`). Leave it alone unless Ido says otherwise.
 
 ---
 
@@ -198,6 +200,7 @@ Used for documents (protocols, plan documents, gazette notices), after splitting
 
 ### Phase 2 — Web app MVP
 
+- [x] Demo in `/web`: nationwide compound search (by city, name, plan number), compound pages, disclaimer. Seed data: Kfar Saba only.
 - [ ] Hebrew RTL landing page: what it does, plus email sign-up.
 - [ ] Map + search of renewal compounds by city, street or compound name, with a status badge.
 - [ ] Compound page: status timeline, each step linked to its source.
