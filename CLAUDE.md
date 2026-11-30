@@ -50,8 +50,8 @@ in one place, with every fact linked to its public source:
 |---|---|---|
 | Government Authority for Urban Renewal (הרשות הממשלתית להתחדשות עירונית, gov.il) | Declared compounds (מתחמים מוכרזים): name, city, declaration date, track (tax / authorities), units | Seed list for the compound map. No downloadable file found yet. gov.il blocks our cloud server (Cloudflare). |
 | Planning Administration: XPLAN, Mavat (`mavat.iplan.gov.il`), iplan GIS services | Plans nationwide: number, name, area, status (submitted / deposited / approved), documents | Mavat search needs a captcha (off-limits). Check XPLAN and the public GIS services (`ags.iplan.gov.il`) for an open endpoint. |
-| Tax Authority real-estate database (מידע נדל"ן, `nadlan.gov.il`) | Actual transactions: date, address, gush/helka, price, area, rooms, floor | Basis for value estimates. No documented API found. Reportedly answers Israeli IPs only. Check terms of use before automating. |
-| GovMap (`govmap.gov.il`) | Address ↔ gush/helka lookup, map layers, transactions layer | Needed to locate a user's property. Check terms of use and any official API. |
+| Tax Authority / Survey of Israel real-estate site (`nadlan.gov.il`) | Actual transactions: date, address, gush/helka, price, area, rooms, floor; also rents | Basis for value estimates. Data is reachable (static JSON, also from the cloud), **but the terms of use forbid commercial use, scraping and API use without prior written approval from the Survey of Israel (מפ"י)**. Do not collect it until approval is in hand. See `docs/sources.md`. |
+| GovMap (`govmap.gov.il`) | Address ↔ gush/helka lookup, map layers, transactions layer | Needed to locate a user's property. Also run by the Survey of Israel: expect the same terms. Has an official JS API with tokens; check its terms. |
 | data.gov.il | Open datasets (addresses, planning, maybe transactions) | Blocked from our cloud server (CloudFront 403). `robots.txt` disallows `/api/`. |
 | Official Gazette (ילקוט הפרסומים) | Legal notices of plan deposit and approval, nationwide | Possible reliable status signal. Not checked yet. |
 | Municipal protocols (council, local planning committee) | Early signals before plans reach national systems | **Later layer.** Kfar Saba spike done: see `docs/sources.md`. |
@@ -71,14 +71,17 @@ the update frequency, the format, whether it works from Israel and from a cloud 
 
 ## 3. Known hard problems ⚠️
 
-1. **Access from abroad.** Israeli government sites block our cloud server (US IP). The data pipeline may have to run
-   from a machine in Israel. Confirm this in Phase 0b before choosing where the pipeline runs.
-2. **Hebrew PDF text extraction** (for protocols and plan documents). Text often comes out reversed, with broken
+1. **Permission to use the data.** Being able to reach a site is not permission. The transactions data (nadlan.gov.il,
+   GovMap) needs written approval from the Survey of Israel for commercial use. Check each source's terms of use before
+   building on it, and record them in `docs/sources.md`. Approvals and any fees go through Ido's parents (Ido is under 18).
+2. **Access from abroad.** Some Israeli government sites (gov.il, data.gov.il) block our cloud server (US IP); nadlan.gov.il
+   and GovMap do not. The data pipeline may have to run from a machine in Israel.
+3. **Hebrew PDF text extraction** (for protocols and plan documents). Text often comes out reversed, with broken
    word order or merged columns. Already handled in `pipeline/extract/` (two engines, orientation scoring, Tesseract OCR
    fallback, `extraction_method` logged). Keep the extraction-quality test with real documents in `tests/fixtures/`.
-3. **Matching** a user's address, a transaction, a plan and a compound to each other. Strongest signal first:
+4. **Matching** a user's address, a transaction, a plan and a compound to each other. Strongest signal first:
    gush/helka → plan number → address/street → compound name.
-4. **Value estimates** are only as good as the transactions behind them (the State Comptroller notes the transaction
+5. **Value estimates** are only as good as the transactions behind them (the State Comptroller notes the transaction
    file is incomplete). Always show the range, the number of deals, and the deals themselves.
 
 ---

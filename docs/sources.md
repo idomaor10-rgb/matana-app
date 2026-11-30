@@ -6,9 +6,46 @@ User-Agent, at most one request every 2–3 seconds per host. Update this file w
 > The product is now nationwide (see `CLAUDE.md`). National sources come first; the Kfar Saba findings
 > below are kept for the later municipal-protocols layer.
 
-## National sources (Phase 0b, mostly not verified yet)
+## National sources (Phase 0b)
 
-What a web search turned up. None of it has been checked against the real site yet.
+### Checked on 2026-11-30
+
+Ido confirmed from home (Israel) that nadlan.gov.il, the Urban Renewal Authority page on gov.il (including a list of
+declared compounds) and GovMap all open in a browser.
+
+**Tax Authority / Survey of Israel real-estate site (`www.nadlan.gov.il`)**
+- Answers our cloud server too (HTTP 200, served from Amazon S3). `robots.txt`: `Allow: /`, `Crawl-delay: 5`.
+- How the site loads data (read from its public `config.json` and JavaScript):
+  - deals: static JSON files `https://data.nadlan.gov.il/api/deals/{settlement|neighborhood|street|asset}/{id}_{page}.json`
+  - rents: `https://data.nadlan.gov.il/api/rents/...`, area pages: `https://data.nadlan.gov.il/api/pages/...`
+  - index files: `https://data.nadlan.gov.il/api/index/` (`PolyNeighSett.json`, `neigh.json`, `dealNatureIndex.json`)
+  - the deal files need no token; reCAPTCHA Enterprise protects other actions (land-registry extract orders, contact form).
+  - `data.nadlan.gov.il` has no `robots.txt` (S3 "Access Denied").
+- **Terms of use (תנאי שימוש, in the site's code, `?view=termsofprivacy`) forbid what we need, unless the Survey of Israel
+  (המרכז למיפוי ישראל, מפ"י) approves in writing in advance:**
+  - "אין לעשות כל שימוש מסחרי ו/או שאינו אישי או פרטי במידע … ללא קבלת אישורו של המרכז … מראש ובכתב". Approval may be
+    conditioned on terms, including payment. Even adding a link to the site for commercial purposes needs approval.
+  - Scraping, bots, automated collection, "using APIs without explicit permission", and machine learning on the data are forbidden.
+  - Downloads are allowed for personal, non-commercial use only. Downloading many maps/data/layers for analysis or
+    commercial use needs prior written approval.
+- **Decision:** we do **not** collect deal data from nadlan.gov.il until we have written approval from מפ"י.
+  No deal files were downloaded during this check (only `robots.txt`, the home page, `config.json` and the JavaScript bundle).
+
+**GovMap (`www.govmap.gov.il`)**
+- Home page answers our cloud server (200). No `robots.txt` (S3 "Access Denied"). Also run by the Survey of Israel,
+  so expect terms like nadlan's. GovMap offers an official JavaScript API (`govmap.api.js`) that uses an access token.
+  To check: its terms and how to get a token legitimately.
+
+**Planning Administration GIS (`ags.iplan.gov.il`)**
+- XPLAN web app at `/xplan/`. A page "שירותי מפה תכנוניים מקוונים" (`/services/?f=PlanningPublic`) lists online planning map
+  services, marked "© כל הזכויות שמורות למינהל התכנון". It links to a gov.il guide on geographic data packages
+  (`gov.il/he/Departments/Guides/geogeographic_packaging`), probably the official way to get plan data. gov.il blocks
+  our cloud server, so that guide still needs reading from Israel.
+- No `robots.txt` (the path returns an HTML error page).
+
+### Still from web search only
+
+What a web search turned up. Not yet checked against the real site.
 
 | Source | What we know so far | To check |
 |---|---|---|

@@ -2,7 +2,7 @@
 
 Rules from the project brief, enforced here so every scraper gets them:
 - Respect robots.txt.
-- At most one request every MIN_INTERVAL_SECONDS per host.
+- At most one request every MIN_INTERVAL_SECONDS per host, or the site's Crawl-delay if longer.
 - A descriptive User-Agent.
 - Cache every file; re-fetch with ETag / Last-Modified so unchanged files are not downloaded again.
 - Public documents only: if a site answers with a bot challenge (e.g. Cloudflare
@@ -71,13 +71,15 @@ class PoliteFetcher:
         self.user_agent = user_agent
         self._last_request: dict[str, float] = {}
         self._robots: dict[str, urllib.robotparser.RobotFileParser] = {}
+        self._crawl_delay: dict[str, float] = {}  # host -> Crawl-delay from robots.txt, when longer than ours
         self._blocked_hosts: set[str] = set()  # hosts that served a bot challenge: no more requests this run
 
     # -- helpers -------------------------------------------------------------
     def _wait_turn(self, host: str) -> None:
         last = self._last_request.get(host)
         if last is not None:
-            delay = self.min_interval - (time.monotonic() - last)
+            interval = max(self.min_interval, self._crawl_delay.get(host, 0))
+            delay = interval - (time.monotonic() - last)
             if delay > 0:
                 time.sleep(delay)
         self._last_request[host] = time.monotonic()
@@ -108,6 +110,9 @@ class PoliteFetcher:
                 rp.allow_all = True  # no robots.txt: everything allowed (RFC 9309)
             else:
                 rp.parse(resp.text.splitlines())
+                delay = rp.crawl_delay(self.user_agent)
+                if delay:
+                    self._crawl_delay[parts.netloc] = float(delay)
             self._robots[origin] = rp
         return self._robots[origin]
 

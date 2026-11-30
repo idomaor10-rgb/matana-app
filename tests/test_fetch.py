@@ -7,7 +7,7 @@ import pytest
 
 from pipeline.common.fetch import BlockedByBotProtection, DisallowedByRobots, PoliteFetcher
 
-ROBOTS = b"User-agent: *\nDisallow: /private/\n"
+ROBOTS = b"User-agent: *\nDisallow: /private/\nCrawl-delay: 1\n"
 PDF = b"%PDF-1.4 fake protocol"
 
 
@@ -85,3 +85,13 @@ def test_rate_limit_spaces_requests(server, tmp_path):
     f.fetch(server + "/uploads/n/1.pdf")  # robots.txt + file = 2 requests
     f.fetch(server + "/uploads/n/1.pdf")  # 1 more request
     assert time.monotonic() - start >= 0.6
+
+
+def test_honors_crawl_delay_from_robots(server, tmp_path):
+    import time
+
+    f = PoliteFetcher(tmp_path, min_interval=0)  # robots.txt asks for 1 s (whole seconds only)
+    start = time.monotonic()
+    f.fetch(server + "/uploads/n/1.pdf")  # robots.txt + file
+    f.fetch(server + "/uploads/n/1.pdf")
+    assert time.monotonic() - start >= 2.0
