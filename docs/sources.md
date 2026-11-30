@@ -13,6 +13,20 @@ User-Agent, at most one request every 2–3 seconds per host. Update this file w
 Ido confirmed from home (Israel) that nadlan.gov.il, the Urban Renewal Authority page on gov.il (including a list of
 declared compounds) and GovMap all open in a browser.
 
+**Urban Renewal Authority compound list (gov.il)**: checked by Ido in a browser, from Israel
+- URL: https://www.gov.il/apps/moch/viewlist/renew/mitchamim-rashut (reached from `gov.il/he/pages/mitchamim`).
+- A table of urban-renewal compounds **nationwide**, declared and not declared, with a filter by locality.
+  Columns: שם המתחם, יוזם התכנית, מצב הכרזה (מוכרז / לא מוכרז), יח"ד קיים, יח"ד מוצע, מספר תכנית, מצב ביצוע,
+  סה"כ היתרים, and a link to the plan in Mavat (`https://mavat.iplan.gov.il/SV4/1/<plan id>/310`).
+- **No download file** (no Excel/PDF). The table loads in parts. The only links go to Mavat and to maps.
+- Kfar Saba: 12 compounds, 9 declared, 2,410 existing → 8,909 proposed units. Saved as seed data in
+  `db/seed/compounds_kfar_saba.csv` (copied by hand from the table on 2026-11-30).
+- Kfar Saba plan numbers in the list mostly look like `405-XXXXXXX` (the local committee's prefix), plus
+  `כס/22/5/ג` and `תמל/2040`. The Mavat link carries Mavat's internal plan id.
+- **gov.il terms of use** (`https://www.gov.il/he/pages/gov_terms_of_use`): not read yet. According to a summary
+  Ido got, they forbid accessing the site's services other than through the interface it provides. Read them before
+  any automated collection from this list.
+
 **Tax Authority / Survey of Israel real-estate site (`www.nadlan.gov.il`)**
 - Answers our cloud server too (HTTP 200, served from Amazon S3). `robots.txt`: `Allow: /`, `Crawl-delay: 5`.
 - How the site loads data (read from its public `config.json` and JavaScript):
