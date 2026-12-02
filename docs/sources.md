@@ -34,6 +34,9 @@ declared compounds) and GovMap all open in a browser.
     fine is a legal question. Get permission or advice before launch.)
   - **Decision:** the hand-copied Kfar Saba rows are fine for development. For the nationwide list, ask the Urban Renewal
     Authority for the data as a file with permission to use it, or file a Freedom of Information request (חוק חופש המידע).
+- **Request sent 2026-12-02:** Ido emailed the authority at `Renew@moch.gov.il` (address confirmed by Ido on gov.il)
+  asking for the nationwide list as a file and permission to show it. If there is no answer by 2027-01-02, file a
+  Freedom of Information request (text ready in the "בקשות לנתונים" doc).
 
 **Tax Authority / Survey of Israel real-estate site (`www.nadlan.gov.il`)**
 - Answers our cloud server too (HTTP 200, served from Amazon S3). `robots.txt`: `Allow: /`, `Crawl-delay: 5`.
