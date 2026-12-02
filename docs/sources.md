@@ -51,6 +51,9 @@ declared compounds) and GovMap all open in a browser.
   - Downloads are allowed for personal, non-commercial use only. Downloading many maps/data/layers for analysis or
     commercial use needs prior written approval.
 - **Decision:** we do **not** collect deal data from nadlan.gov.il until we have written approval from מפ"י.
+- **Request sent 2026-12-02:** Ido emailed a request for commercial-use approval (deals, rents, GovMap address lookup)
+  to `nadlan@mapi.gov.il`, the address the site itself gives in its privacy text. The site's contact form is under
+  "יצירת קשר" in its menu. Waiting for a reply.
   No deal files were downloaded during this check (only `robots.txt`, the home page, `config.json` and the JavaScript bundle).
 
 **GovMap (`www.govmap.gov.il`)**
