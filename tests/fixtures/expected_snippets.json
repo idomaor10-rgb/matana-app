@@ -1,0 +1,4 @@
+{
+  "_comment": "Extraction-quality test. For each real protocol in tests/fixtures/protocols/, list a few short phrases (3-8 words) copied by eye from the PDF as it looks on screen. The test checks that each phrase appears in the extracted text. Add an entry whenever you add a protocol.",
+  "documents": []
+}
